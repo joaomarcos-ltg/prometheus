@@ -181,7 +181,16 @@
         <p class="text-sm md:text-base text-slate-300 leading-relaxed" data-i18n="mentorP1">
           Já visitou <b>69 países</b> e morou nos <b>Estados Unidos, Grécia, Chipre e Brasil</b>. Formou-se no ensino médio na <b>Bellaire High School</b> (Houston, TX), é bacharel em <b>Administração de Empresas</b> e mestre em <b>Comércio Internacional</b> em Ypsilanti (Detroit, MI), além de ter estudado francês no <b>Canadá</b> e na <b>França</b>.
         </p>
-        <p class="text-sm text-slate-400 leading-relaxed" data-i18n="mentorP2">
+          <!-- Botões do Cartão Digital e vCard -->
+        <div class="pt-3 flex flex-col sm:flex-row items-center md:items-start justify-center md:justify-start gap-2.5">
+          <a href="cartao-ian.html" target="_blank" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/50 text-amber-300 text-xs font-bold transition" data-i18n="mentorCardBtn">
+            🪪 Ver Cartão Digital
+          </a>
+          <button type="button" onclick="baixarVCardIan()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/50 text-emerald-300 text-xs font-bold transition cursor-pointer" data-i18n="mentorSaveBtn">
+            📲 Salvar Contato na Agenda
+          </button>
+        </div>
+        <p class="text-sm text-slate-400 leading-relaxed" data-i18n="mentorP2"></p>
           Seu propósito com o <b>Clube Prometheus</b> é simples: unir décadas de experiência como professor sênior de inglês, comerciante e investidor para guiar pessoas dedicadas que queiram dominar o idioma na prática e construir sua independência.
         </p>
       </div>
@@ -310,6 +319,8 @@
           mentorBadge: 'Seu Mentor',
           mentorP1: 'Já visitou <b>69 países</b> e morou nos <b>Estados Unidos, Grécia, Chipre e Brasil</b>. Formou-se no ensino médio na <b>Bellaire High School</b> (Houston, TX), é bacharel em <b>Administração de Empresas</b> e mestre em <b>Comércio Internacional</b> em Ypsilanti (Detroit, MI), além de ter estudado francês no <b>Canadá</b> e na <b>França</b>.',
           mentorP2: 'Seu propósito com o <b>Clube Prometheus</b> é simples: unir décadas de experiência como professor sênior de inglês, comerciante e investidor para guiar pessoas dedicadas que queiram dominar o idioma na prática e construir sua independência.',
+          mentorCardBtn: '🪪 Ver Cartão Digital',
+          mentorSaveBtn: '📲 Salvar Contato na Agenda',
           formBadge: 'Processo de Seleção', formTitle: 'Candidate-se à primeira turma',
           formSub: 'Como as vagas são reduzidas, responda as perguntas abaixo para agendar sua aula experimental de avaliação.',
           fNameLabel: 'Seu nome completo *', fNamePh: 'Ex: João Silva',
@@ -347,6 +358,8 @@
           mentorBadge: 'Your Mentor',
           mentorP1: 'Has visited <b>69 countries</b> and lived in the <b>United States, Greece, Cyprus, and Brazil</b>. Graduated from <b>Bellaire High School</b> (Houston, TX), holds a <b>Bachelor’s Degree in Business Administration</b> and a <b>Master’s Degree in International Trade</b> from Ypsilanti (Detroit, MI), and studied French in <b>Canada</b> and <b>France</b>.',
           mentorP2: 'His purpose with <b>Clube Prometheus</b> is simple: bring together decades of experience as a senior English teacher, merchant, and investor to guide dedicated people toward practical fluency and independence.',
+          mentorCardBtn: '🪪 View Digital Card',
+          mentorSaveBtn: '📲 Save Contact',
           formBadge: 'Selection Process', formTitle: 'Apply for the first cohort',
           formSub: 'Since spots are limited, answer the questions below to schedule your evaluation trial class.',
           fNameLabel: 'Full name *', fNamePh: 'Ex: John Smith',
@@ -384,6 +397,8 @@
           mentorBadge: 'Tu Mentor',
           mentorP1: 'Ha visitado <b>69 países</b> y vivido en <b>Estados Unidos, Grecia, Chipre y Brasil</b>. Se graduó en <b>Bellaire High School</b> (Houston, TX), es licenciado en <b>Administración de Empresas</b> y máster en <b>Comercio Internacional</b> en Ypsilanti (Detroit, MI), además de haber estudiado francés en <b>Canadá</b> y <b>Francia</b>.',
           mentorP2: 'Su propósito con el <b>Clube Prometheus</b> es simple: unir décadas de experiencia como profesor sénior de inglés, comerciante e inversor para guiar a personas dedicadas hacia la fluidez práctica y la independencia.',
+          mentorCardBtn: '🪪 Ver Tarjeta Digital',
+          mentorSaveBtn: '📲 Guardar Contacto',
           formBadge: 'Proceso de Selección', formTitle: 'Postúlate al primer grupo',
           formSub: 'Como los cupos son reducidos, responde las preguntas para agendar tu clase experimental de evaluación.',
           fNameLabel: 'Nombre completo *', fNamePh: 'Ej: Juan Pérez',
@@ -466,6 +481,27 @@
         };
 
         window.open(`https://wa.me/5511979790011?text=${encodeURIComponent(templates[langAtual])}`, '_blank');
+      };
+
+        window.baixarVCardIan = function () {
+        const vcard = [
+          'BEGIN:VCARD',
+          'VERSION:3.0',
+          'N:Papadopoulos;Ian;;Prof.;',
+          'FN:Prof. Ian Papadopoulos - Clube Prometheus',
+          'ORG:Clube Prometheus',
+          'TITLE:Mentor de Inglês e Negócios',
+          'TEL;TYPE=CELL,VOICE:+5511979790011',
+          'URL:https://prometheus.legiaotecnica.com.br',
+          'END:VCARD'
+        ].join('\n');
+        const blob = new Blob([vcard], { type: 'text/vcard' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Prof-Ian-Papadopoulos-Clube-Prometheus.vcf';
+        a.click();
+        URL.revokeObjectURL(url);
       };
 
       ['pt', 'en', 'es'].forEach(code => {

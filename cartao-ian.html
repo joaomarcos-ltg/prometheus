@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cartão Digital | Prof. Ian Papadopoulos — Clube Prometheus</title>
+  <link rel="icon" type="image/png" href="logo-prometheus.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0%, #090d16 100%);
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      user-select: none;
+    }
+    img { -webkit-user-drag: none; }
+    .flag-btn {
+      font-size: 15px;
+      line-height: 1;
+      padding: 4px 6px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      opacity: 0.6;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+    .flag-btn:hover { opacity: 1; }
+    .flag-btn.active {
+      opacity: 1;
+      border-color: #f59e0b;
+      background: rgba(245, 158, 11, 0.15);
+    }
+  </style>
+</head>
+<body oncontextmenu="return false;" ondragstart="return false;" class="min-h-screen text-slate-100 flex flex-col items-center justify-center p-4">
+
+  <div class="w-full max-w-md mb-3 flex items-center justify-end">
+    <div class="inline-flex items-center gap-0.5 bg-slate-900/90 border border-slate-700/80 rounded-xl p-1">
+      <button type="button" id="flag-pt" class="flag-btn active" title="Português">🇧🇷</button>
+      <button type="button" id="flag-en" class="flag-btn" title="English">🇺🇸</button>
+      <button type="button" id="flag-es" class="flag-btn" title="Español">🇪🇸</button>
+    </div>
+  </div>
+
+  <main class="w-full max-w-md rounded-3xl bg-slate-900/90 backdrop-blur-md border border-amber-500/30 shadow-2xl p-6 sm:p-8 text-center space-y-6 relative overflow-hidden">
+    <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-600 via-amber-400 to-amber-600"></div>
+
+    <div class="flex flex-col items-center">
+      <div class="relative mb-3">
+        <img src="ian-pro.jpeg" alt="Prof. Ian Papadopoulos" class="w-24 h-24 rounded-full object-cover object-top border-2 border-amber-400 shadow-lg" />
+        <div class="w-9 h-9 rounded-full bg-[#14121e] border border-amber-400/70 flex items-center justify-center p-1 absolute -bottom-1 -right-1 shadow-md">
+          <img src="logo-prometheus.png" alt="Logo Clube Prometheus" class="w-full h-full object-contain" />
+        </div>
+      </div>
+      <span class="px-3 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300 text-[10px] font-extrabold uppercase tracking-widest mb-1" data-i18n="badge">
+        Clube Prometheus • Mentoria
+      </span>
+      <h1 class="text-2xl font-extrabold text-white">Prof. Ian Papadopoulos</h1>
+      <p class="text-xs text-slate-300 mt-1" data-i18n="subtitle">
+        Inglês Prático • Negócios • Visão Internacional
+      </p>
+      <p class="text-[11px] text-slate-400 mt-2 max-w-xs leading-relaxed" data-i18n="bio">
+        Experiência de vida, estudos e negócios em 4 países. Mentoria direta para quem busca fluência real e crescimento.
+      </p>
+    </div>
+
+    <div class="space-y-3 text-left">
+      <a href="https://wa.me/5511979790011?text=Ol%C3%A1%20Prof.%20Ian!%20Vim%20pelo%20seu%20Cart%C3%A3o%20Digital%20e%20gostaria%20de%20saber%20mais%20sobre%20o%20Clube%20Prometheus." id="wa-link" target="_blank" class="flex items-center justify-between w-full px-4 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm transition shadow-md">
+        <span class="flex items-center gap-3"><i class="fa-brands fa-whatsapp text-xl"></i> <span data-i18n="btnWa">Conversar no WhatsApp</span></span>
+        <i class="fa-solid fa-chevron-right text-xs"></i>
+      </a>
+
+      <button type="button" onclick="baixarVCardIan()" class="flex items-center justify-between w-full px-4 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition shadow-md cursor-pointer">
+        <span class="flex items-center gap-3"><i class="fa-solid fa-address-book text-lg"></i> <span data-i18n="btnSave">Salvar Contato na Agenda</span></span>
+        <i class="fa-solid fa-download text-xs"></i>
+      </button>
+
+      <a href="https://prometheus.legiaotecnica.com.br/" target="_blank" class="flex items-center justify-between w-full px-4 py-3.5 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-bold text-sm transition">
+        <span class="flex items-center gap-3"><i class="fa-solid fa-globe text-amber-400 text-lg"></i> <span data-i18n="btnSite">Conhecer o Clube Prometheus</span></span>
+        <i class="fa-solid fa-arrow-up-right-from-square text-xs text-slate-400"></i>
+      </a>
+
+      <a href="https://prometheus.legiaotecnica.com.br/#aplicar" target="_blank" class="flex items-center justify-between w-full px-4 py-3.5 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-bold text-sm transition">
+        <span class="flex items-center gap-3"><i class="fa-solid fa-fire text-amber-400 text-lg"></i> <span data-i18n="btnApply">Candidatar-se à Turma</span></span>
+        <i class="fa-solid fa-chevron-right text-xs text-slate-400"></i>
+      </a>
+    </div>
+
+    <div class="pt-2 flex flex-col items-center">
+      <div class="p-3 bg-white rounded-2xl shadow-md">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=https://prometheus.legiaotecnica.com.br/cartao-ian.html" alt="QR Code Clube Prometheus" class="w-28 h-28" />
+      </div>
+      <span class="text-[11px] text-slate-400 mt-2" data-i18n="qrText">Aponte a câmera para compartilhar este cartão</span>
+    </div>
+
+    <div class="pt-2 border-t border-slate-800 text-[11px] text-slate-500">
+      <span data-i18n="devBy">Desenvolvido por</span> <a href="https://www.legiaotecnica.com.br" target="_blank" class="text-amber-400 hover:underline font-semibold">Legião Técnica Group</a>
+    </div>
+  </main>
+
+  <script>
+    const i18n = {
+      pt: {
+        backSite: 'Ir para o Site',
+        badge: 'Clube Prometheus • Mentoria',
+        subtitle: 'Inglês Prático • Negócios • Visão Internacional',
+        bio: '69 países visitados, vivência em 4 países e mestrado em Comércio Internacional. Mentoria direta para quem busca fluência real.',
+        btnWa: 'Conversar no WhatsApp',
+        btnSave: 'Salvar Contato na Agenda',
+        btnSite: 'Conhecer o Clube Prometheus',
+        btnApply: 'Candidatar-se à Turma',
+        qrText: 'Aponte a câmera para compartilhar este cartão',
+        devBy: 'Desenvolvido por',
+        waMsg: 'Olá Prof. Ian! Vim pelo seu Cartão Digital e gostaria de saber mais sobre o Clube Prometheus.'
+      },
+      en: {
+        backSite: 'Go to Website',
+        badge: 'Clube Prometheus • Mentorship',
+        subtitle: 'Practical English • Business • Global Vision',
+        bio: '69 countries visited, lived in 4 countries, Master’s in International Trade. Direct mentorship for real fluency.',
+        btnWa: 'Chat on WhatsApp',
+        btnSave: 'Save Contact',
+        btnSite: 'Explore Clube Prometheus',
+        btnApply: 'Apply for the Cohort',
+        qrText: 'Point your camera to share this card',
+        devBy: 'Developed by',
+        waMsg: 'Hello Prof. Ian! I came from your Digital Card and would like to know more about Clube Prometheus.'
+      },
+      es: {
+        backSite: 'Ir al Sitio',
+        badge: 'Clube Prometheus • Mentoría',
+        subtitle: 'Inglés Práctico • Negocios • Visión Internacional',
+        bio: '69 países visitados, vivencia en 4 países y máster en Comercio Internacional. Mentoría directa para fluidez real.',
+        btnWa: 'Hablar por WhatsApp',
+        btnSave: 'Guardar Contacto',
+        btnSite: 'Conocer Clube Prometheus',
+        btnApply: 'Postularse al Grupo',
+        qrText: 'Apunta la cámara para compartir esta tarjeta',
+        devBy: 'Desarrollado por',
+        waMsg: '¡Hola Prof. Ian! Vine desde tu Tarjeta Digital y me gustaría saber más sobre Clube Prometheus.'
+      }
+    };
+
+    function setLang(l) {
+      document.documentElement.lang = l === 'pt' ? 'pt-BR' : l;
+      ['pt', 'en', 'es'].forEach(code => {
+        const btn = document.getElementById(`flag-${code}`);
+        if (btn) btn.classList.toggle('active', code === l);
+      });
+      const dict = i18n[l];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.getElementById('wa-link').href = `https://wa.me/5511979790011?text=${encodeURIComponent(dict.waMsg)}`;
+    }
+
+    ['pt', 'en', 'es'].forEach(code => {
+      document.getElementById(`flag-${code}`).addEventListener('click', () => setLang(code));
+    });
+
+    function baixarVCardIan() {
+      const vcard = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        'N:Papadopoulos;Ian;;Prof.;',
+        'FN:Prof. Ian Papadopoulos - Clube Prometheus',
+        'ORG:Clube Prometheus',
+        'TITLE:Mentor de Inglês e Negócios',
+        'TEL;TYPE=CELL,VOICE:+5511979790011',
+        'URL:https://prometheus.legiaotecnica.com.br',
+        'END:VCARD'
+      ].join('\n');
+      const blob = new Blob([vcard], { type: 'text/vcard' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Prof-Ian-Papadopoulos-Clube-Prometheus.vcf';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && ['I','J','C'].includes(e.key.toUpperCase())) || (e.ctrlKey && ['U','S'].includes(e.key.toUpperCase()))) {
+        e.preventDefault();
+      }
+    });
+  </script>
+</body>
+</html>
