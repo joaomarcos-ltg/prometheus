@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clube Prometheus — Inglês, Negócios & Mentoria Internacional</title>
+  <link rel="icon" type="image/png" href="logo-prometheus.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+    input, textarea, select {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      -ms-user-select: text;
+      user-select: text;
+    }
+    .parallax {
+      background-attachment: fixed;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+    }
+    @media (max-width: 768px) {
+      .parallax { background-attachment: scroll; }
+    }
+    .flag-btn {
+      font-size: 16px;
+      line-height: 1;
+      padding: 4px 6px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      opacity: 0.6;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+    .flag-btn:hover { opacity: 1; }
+    .flag-btn.active {
+      opacity: 1;
+      border-color: #f59e0b;
+      background: rgba(245, 158, 11, 0.15);
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased">
+
+  <!-- Cabeçalho -->
+  <header class="sticky top-0 z-50 bg-slate-950/90 backdrop-blur border-b border-amber-500/20">
+    <div class="max-w-6xl mx-auto px-4 md:px-5 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 md:w-11 md:h-11 rounded-full bg-[#14121e] flex items-center justify-center p-1 shadow-md shadow-amber-500/20 overflow-hidden shrink-0 border border-amber-400/30">
+          <img src="logo-prometheus.png" alt="Logo Clube Prometheus" class="w-full h-full object-contain pointer-events-none" draggable="false" />
+        </div>
+        <div>
+          <span class="block text-sm md:text-base font-extrabold tracking-wide text-white leading-tight">
+            CLUBE <span class="text-amber-400">PROMETHEUS</span>
+          </span>
+          <span class="block text-[10px] md:text-[11px] text-slate-400" data-i18n="headerSub">Inglês Prático • Negócios • Irmandade</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 md:gap-3">
+        <!-- Seletor de Idiomas (Apenas Bandeiras) -->
+        <div class="flex items-center gap-0.5 bg-slate-900/90 border border-slate-700/80 rounded-lg p-0.5">
+          <button type="button" id="flag-pt" class="flag-btn active" title="Português">🇧🇷</button>
+          <button type="button" id="flag-en" class="flag-btn" title="English">🇺🇸</button>
+          <button type="button" id="flag-es" class="flag-btn" title="Español">🇪🇸</button>
+        </div>
+
+        <a href="#como-funciona" class="hidden md:inline text-xs font-semibold text-slate-300 hover:text-amber-400 transition" data-i18n="navHow">Como Funciona</a>
+        <a href="#mentor" class="hidden md:inline text-xs font-semibold text-slate-300 hover:text-amber-400 transition" data-i18n="navMentor">Seu Mentor</a>
+        <a href="#aplicar" class="px-3 md:px-4 py-2 text-[11px] md:text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-lg transition shadow-md shadow-amber-500/20 shrink-0" data-i18n="navApply">
+          Candidatar-se
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO COM PARALLAX -->
+  <section id="topo" class="parallax relative min-h-[82vh] flex items-center px-5 py-20"
+    style="background-image: linear-gradient(to bottom, rgba(2,6,23,0.45), rgba(2,6,23,0.68)), url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1920&q=80');">
+    <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10 items-center relative z-10">
+      <div class="md:col-span-8 text-center md:text-left space-y-6">
+        <span class="inline-block px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/40" data-i18n="heroBadge">
+          Turma Fechada • Vagas Limitadas
+        </span>
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-white leading-tight drop-shadow" data-i18n="heroTitle">
+          Muito além de uma aula de inglês: <span class="text-amber-400">o fogo do conhecimento</span> para crescer nos negócios e na vida.
+        </h1>
+        <p class="text-base md:text-lg text-slate-200 max-w-2xl leading-relaxed drop-shadow" data-i18n="heroSub">
+          Um clube exclusivo de conversação prática para quem já tem nível <b>quase intermediário</b> e quer destravar o inglês real — enquanto troca experiências sobre vendas, empreendedorismo e visão internacional.
+        </p>
+        <div class="flex flex-col sm:flex-row items-center md:items-start gap-3 pt-2">
+          <a href="#aplicar" class="w-full sm:w-auto px-7 py-3.5 text-sm font-extrabold bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-xl shadow-lg shadow-amber-500/25 transition text-center" data-i18n="heroCta1">
+            🔥 Quero me candidatar a uma vaga
+          </a>
+          <a href="#como-funciona" class="w-full sm:w-auto px-7 py-3.5 text-sm font-semibold bg-slate-900/80 hover:bg-slate-800 text-slate-200 border border-slate-600 rounded-xl transition text-center backdrop-blur-sm" data-i18n="heroCta2">
+            Conhecer o Clube
+          </a>
+        </div>
+      </div>
+
+      <div class="md:col-span-4 flex justify-center">
+        <div class="w-52 h-52 sm:w-60 sm:h-60 rounded-3xl bg-[#14121e] p-5 shadow-2xl shadow-amber-500/20 border-2 border-amber-400/50 flex items-center justify-center">
+          <img src="logo-prometheus.png" alt="Emblema Clube Prometheus" class="w-full h-full object-contain pointer-events-none" draggable="false" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 Pilares -->
+  <section id="como-funciona" class="py-16 px-5 bg-slate-950 border-t border-slate-800/80">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="text-[11px] font-bold uppercase tracking-widest text-amber-400" data-i18n="pilarsBadge">Metodologia Exclusiva</span>
+        <h2 class="text-2xl md:text-3xl font-bold text-white mt-1" data-i18n="pilarsTitle">Por que o <span class="text-amber-400">Prometheus</span> é diferente?</h2>
+        <p class="text-sm text-slate-400 mt-2" data-i18n="pilarsSub">Inspirado no mito de Prometeu — o mortal que trouxe o fogo do conhecimento para todos.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-3 hover:border-amber-500/50 transition">
+          <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-2xl">🗣️</div>
+          <h3 class="text-lg font-bold text-white" data-i18n="p1Title">1. Inglês Real & Conversação</h3>
+          <p class="text-sm text-slate-400 leading-relaxed" data-i18n="p1Desc">
+            Sem perder tempo com "the book is on the table". Foco em conversação real, pronúncia, expressões do dia a dia e acompanhamento de redações para você ver sua evolução semana a semana.
+          </p>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-3 hover:border-amber-500/50 transition">
+          <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-2xl">🤝</div>
+          <h3 class="text-lg font-bold text-white" data-i18n="p2Title">2. A Irmandade (Business Lab)</h3>
+          <p class="text-sm text-slate-400 leading-relaxed" data-i18n="p2Desc">
+            O inglês é a porta de entrada. Como bônus para os membros, trocamos ideias práticas sobre vendas, gestão, franquias, pequenos negócios, liderança e estratégias para subir de patamar financeiro.
+          </p>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-3 hover:border-amber-500/50 transition">
+          <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-2xl">🌍</div>
+          <h3 class="text-lg font-bold text-white" data-i18n="p3Title">3. Visão Internacional</h3>
+          <p class="text-sm text-slate-400 leading-relaxed" data-i18n="p3Desc">
+            Orientação para quem quer se preparar para o mundo: oportunidades no exterior, multinacionais, intercâmbio, estágios e networking com quem tem mentalidade de crescimento.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAIXA PARALLAX DO MEIO -->
+  <section class="parallax py-20 px-5 text-center border-y border-amber-500/20"
+    style="background-image: linear-gradient(rgba(2,6,23,0.48), rgba(2,6,23,0.58)), url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1920&q=80');">
+    <div class="max-w-3xl mx-auto space-y-5">
+      <p class="text-xl md:text-3xl font-bold text-white italic leading-snug drop-shadow" data-i18n="midQuote">
+        “Oportunidades não se esperam: <span class="text-amber-400">se criam</span> com conhecimento, vendas e as pessoas certas ao seu lado.”
+      </p>
+      <p class="text-sm text-slate-200 drop-shadow" data-i18n="midSub">
+        Inglês + Mentalidade Empreendedora + Networking real em um só lugar.
+      </p>
+      <div class="pt-2">
+        <a href="#aplicar" class="inline-block px-6 py-3 text-sm font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-xl transition shadow-lg shadow-amber-500/20" data-i18n="midCta">
+          Quero fazer parte da Irmandade
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sobre o Mentor -->
+  <section id="mentor" class="py-16 px-5 bg-slate-950">
+    <div class="max-w-4xl mx-auto bg-slate-900/80 border border-amber-500/25 rounded-3xl p-6 md:p-10 flex flex-col md:flex-row items-center gap-8 shadow-2xl">
+      <div class="shrink-0">
+        <div class="w-44 h-44 md:w-52 md:h-52 rounded-2xl overflow-hidden border-2 border-amber-500/60 shadow-xl shadow-amber-500/15">
+          <img src="ian-pro.jpeg" alt="Ian Ioannis Papadopoulos" class="w-full h-full object-cover object-top pointer-events-none" draggable="false" />
+        </div>
+      </div>
+      <div class="space-y-3 text-center md:text-left">
+        <span class="text-[11px] font-bold uppercase tracking-widest text-amber-400" data-i18n="mentorBadge">Seu Mentor</span>
+        <h2 class="text-2xl md:text-3xl font-bold text-white">Ian Ioannis Papadopoulos</h2>
+        <p class="text-sm md:text-base text-slate-300 leading-relaxed" data-i18n="mentorP1">
+          Grego naturalizado americano, <b>65 anos</b>, morou em <b>4 países</b> e traz na bagagem décadas de experiência como professor sênior de inglês, comerciante e investidor.
+        </p>
+        <p class="text-sm text-slate-400 leading-relaxed" data-i18n="mentorP2">
+          Seu propósito com o <b>Clube Prometheus</b> é simples: reunir pessoas dedicadas que queiram dominar o inglês na prática e receber orientação direta de negócios e vida para construir sua própria independência.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAIXA PARALLAX FINAL -->
+  <section class="parallax py-16 px-5 border-t border-slate-800/80"
+    style="background-image: linear-gradient(rgba(2,6,23,0.48), rgba(2,6,23,0.72)), url('https://images.unsplash.com/photo-1555993539-1732b0258235?auto=format&fit=crop&w=1920&q=80');">
+    <div id="aplicar" class="max-w-xl mx-auto">
+      <div class="text-center mb-8 space-y-2">
+        <span class="text-[11px] font-bold uppercase tracking-widest text-amber-400" data-i18n="formBadge">Processo de Seleção</span>
+        <h2 class="text-2xl md:text-3xl font-bold text-white drop-shadow" data-i18n="formTitle">Candidate-se à primeira turma</h2>
+        <p class="text-sm text-slate-200 drop-shadow" data-i18n="formSub">
+          Como as vagas são reduzidas, responda as perguntas abaixo para agendar sua aula experimental de avaliação.
+        </p>
+      </div>
+
+      <form onsubmit="enviarWhatsApp(event)" class="bg-slate-900/95 backdrop-blur border border-amber-500/30 rounded-2xl p-6 space-y-4 shadow-2xl">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="fNameLabel">Seu nome completo *</label>
+          <input type="text" id="nome" required data-i18n-ph="fNamePh" placeholder="Ex: João Silva" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="fLevelLabel">Qual é o seu nível de inglês hoje? *</label>
+          <select id="nivel" required class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
+            <option value="" data-i18n="opt0">Selecione...</option>
+            <option value="Quase intermediário (já entendo e falo um pouco)" data-i18n="opt1">Quase intermediário (já entendo e falo um pouco)</option>
+            <option value="Intermediário (consigo conversar, quero destravar)" data-i18n="opt2">Intermediário (consigo conversar, quero destravar)</option>
+            <option value="Avançado (quero praticar e focar em negócios)" data-i18n="opt3">Avançado (quero praticar e focar em negócios)</option>
+            <option value="Básico / Iniciante" data-i18n="opt4">Básico / Iniciante</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="fGoalLabel">Qual o seu principal objetivo ao entrar no Clube? *</label>
+          <textarea id="objetivo" rows="3" required data-i18n-ph="fGoalPh" placeholder="Ex: Destravar a conversação, trabalhar fora, empreender ou crescer na carreira..." class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="fCityLabel">Cidade / Bairro onde mora *</label>
+          <input type="text" id="cidade" required data-i18n-ph="fCityPh" placeholder="Ex: São Paulo / SP" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500" />
+        </div>
+
+        <button type="submit" class="w-full py-3.5 text-sm font-extrabold bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-xl transition shadow-lg shadow-amber-500/25" data-i18n="fSubmit">
+          📲 Enviar candidatura pelo WhatsApp
+        </button>
+
+        <p class="text-[11px] text-center text-slate-400" data-i18n="fNote">
+          Investimento previsto para a turma inicial: ~R$ 325/mês (conversação + mentoria da Irmandade).
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Rodapé -->
+  <footer id="rodape" class="border-t border-slate-800 py-6 px-5 text-xs text-slate-400 bg-slate-950">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3 text-center md:text-left">
+      <div>
+        <p>© 2026 <b class="text-slate-200">Clube Prometheus</b> — <span data-i18n="fRights">Todos os direitos reservados.</span></p>
+        <p class="mt-0.5">
+          <span data-i18n="fTech">Desenvolvido por</span> <a href="https://www.legiaotecnica.com.br" target="_blank" class="text-amber-400 hover:text-amber-300 font-semibold">Legião Técnica Group</a>
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-3 text-[11px]">
+        <button type="button" onclick="abrirLegal('lgpd')" class="hover:text-amber-400 transition">LGPD</button>
+        <span class="text-slate-700">•</span>
+        <button type="button" onclick="abrirLegal('termos')" class="hover:text-amber-400 transition" data-i18n="legalTerms">Termos de Uso</button>
+        <span class="text-slate-700">•</span>
+        <button type="button" onclick="abrirLegal('privacidade')" class="hover:text-amber-400 transition" data-i18n="legalPrivacy">Privacidade</button>
+        <span class="text-slate-700">•</span>
+        <button type="button" onclick="abrirLegal('cookies')" class="hover:text-amber-400 transition" data-i18n="legalCookies">Cookies</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botões Redondos Flutuantes (Topo / Rodapé) -->
+  <div class="fixed bottom-5 right-5 z-40 flex flex-col gap-2">
+    <button type="button" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Ir para o topo" class="w-10 h-10 rounded-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-black shadow-lg shadow-amber-500/25 flex items-center justify-center transition">
+      ↑
+    </button>
+    <button type="button" onclick="document.getElementById('rodape').scrollIntoView({behavior: 'smooth'})" title="Ir para o rodapé" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-slate-700 text-amber-400 border border-amber-500/40 font-black shadow-lg flex items-center justify-center transition">
+      ↓
+    </button>
+  </div>
+
+  <!-- Modal Políticas Legais -->
+  <div id="modalLegal" class="hidden fixed inset-0 z-[100] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl">
+      <div class="p-4 border-b border-slate-800 flex items-center justify-between">
+        <h2 id="legalTitle" class="text-sm font-bold text-amber-400">Documento</h2>
+        <button type="button" onclick="fecharLegal()" class="text-slate-400 hover:text-white text-xl px-2">&times;</button>
+      </div>
+      <div id="legalBody" class="p-5 text-xs text-slate-300 leading-relaxed space-y-2 max-h-[65vh] overflow-y-auto"></div>
+      <div class="p-3 border-t border-slate-800 text-right">
+        <button type="button" onclick="fecharLegal()" class="px-4 py-1.5 text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-lg" data-i18n="btnClose">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      let langAtual = 'pt';
+
+      const i18n = {
+        pt: {
+          headerSub: 'Inglês Prático • Negócios • Irmandade',
+          navHow: 'Como Funciona', navMentor: 'Seu Mentor', navApply: 'Candidatar-se',
+          heroBadge: 'Turma Fechada • Vagas Limitadas',
+          heroTitle: 'Muito além de uma aula de inglês: <span class="text-amber-400">o fogo do conhecimento</span> para crescer nos negócios e na vida.',
+          heroSub: 'Um clube exclusivo de conversação prática para quem já tem nível <b>quase intermediário</b> e quer destravar o inglês real — enquanto troca experiências sobre vendas, empreendedorismo e visão internacional.',
+          heroCta1: '🔥 Quero me candidatar a uma vaga', heroCta2: 'Conhecer o Clube',
+          pilarsBadge: 'Metodologia Exclusiva',
+          pilarsTitle: 'Por que o <span class="text-amber-400">Prometheus</span> é diferente?',
+          pilarsSub: 'Inspirado no mito de Prometeu — o mortal que trouxe o fogo do conhecimento para todos.',
+          p1Title: '1. Inglês Real & Conversação',
+          p1Desc: 'Sem perder tempo com "the book is on the table". Foco em conversação real, pronúncia, expressões do dia a dia e acompanhamento de redações para você ver sua evolução semana a semana.',
+          p2Title: '2. A Irmandade (Business Lab)',
+          p2Desc: 'O inglês é a porta de entrada. Como bônus para os membros, trocamos ideias práticas sobre vendas, gestão, franquias, pequenos negócios, liderança e estratégias para subir de patamar financeiro.',
+          p3Title: '3. Visão Internacional',
+          p3Desc: 'Orientação para quem quer se preparar para o mundo: oportunidades no exterior, multinacionais, intercâmbio, estágios e networking com quem tem mentalidade de crescimento.',
+          midQuote: '“Oportunidades não se esperam: <span class="text-amber-400">se criam</span> com conhecimento, vendas e as pessoas certas ao seu lado.”',
+          midSub: 'Inglês + Mentalidade Empreendedora + Networking real em um só lugar.',
+          midCta: 'Quero fazer parte da Irmandade',
+          mentorBadge: 'Seu Mentor',
+          mentorP1: 'Grego naturalizado americano, <b>65 anos</b>, morou em <b>4 países</b> e traz na bagagem décadas de experiência como professor sênior de inglês, comerciante e investidor.',
+          mentorP2: 'Seu propósito com o <b>Clube Prometheus</b> é simples: reunir pessoas dedicadas que queiram dominar o inglês na prática e receber orientação direta de negócios e vida para construir sua própria independência.',
+          formBadge: 'Processo de Seleção', formTitle: 'Candidate-se à primeira turma',
+          formSub: 'Como as vagas são reduzidas, responda as perguntas abaixo para agendar sua aula experimental de avaliação.',
+          fNameLabel: 'Seu nome completo *', fNamePh: 'Ex: João Silva',
+          fLevelLabel: 'Qual é o seu nível de inglês hoje? *',
+          opt0: 'Selecione...', opt1: 'Quase intermediário (já entendo e falo um pouco)',
+          opt2: 'Intermediário (consigo conversar, quero destravar)',
+          opt3: 'Avançado (quero praticar e focar em negócios)', opt4: 'Básico / Iniciante',
+          fGoalLabel: 'Qual o seu principal objetivo ao entrar no Clube? *',
+          fGoalPh: 'Ex: Destravar a conversação, trabalhar fora, empreender ou crescer na carreira...',
+          fCityLabel: 'Cidade / Bairro onde mora *', fCityPh: 'Ex: São Paulo / SP',
+          fSubmit: '📲 Enviar candidatura pelo WhatsApp',
+          fNote: 'Investimento previsto para a turma inicial: ~R$ 325/mês (conversação + mentoria da Irmandade).',
+          fRights: 'Todos os direitos reservados.', fTech: 'Tecnologia por',
+          legalTerms: 'Termos de Uso', legalPrivacy: 'Privacidade', legalCookies: 'Cookies', btnClose: 'Fechar'
+        },
+        en: {
+          headerSub: 'Practical English • Business • Brotherhood',
+          navHow: 'How It Works', navMentor: 'Your Mentor', navApply: 'Apply Now',
+          heroBadge: 'Closed Cohort • Limited Spots',
+          heroTitle: 'Far beyond an English class: <span class="text-amber-400">the fire of knowledge</span> to grow in business and life.',
+          heroSub: 'An exclusive conversation club for <b>near-intermediate</b> speakers ready to unlock real English — while exchanging insights on sales, entrepreneurship, and global vision.',
+          heroCta1: '🔥 Apply for a spot', heroCta2: 'Explore the Club',
+          pilarsBadge: 'Exclusive Methodology',
+          pilarsTitle: 'Why is <span class="text-amber-400">Prometheus</span> different?',
+          pilarsSub: 'Inspired by the myth of Prometheus — who brought the fire of knowledge to humanity.',
+          p1Title: '1. Real English & Conversation',
+          p1Desc: 'No wasting time with textbook clichés. Focus on real conversation, pronunciation, everyday idioms, and writing feedback so you see weekly progress.',
+          p2Title: '2. The Brotherhood (Business Lab)',
+          p2Desc: 'English is the gateway. As a bonus for members, we share practical insights on sales, management, franchises, small businesses, leadership, and financial growth.',
+          p3Title: '3. International Vision',
+          p3Desc: 'Guidance for those preparing for the global stage: opportunities abroad, multinationals, exchange programs, internships, and growth-minded networking.',
+          midQuote: '“Opportunities are not waited for: <span class="text-amber-400">they are created</span> with knowledge, sales, and the right people beside you.”',
+          midSub: 'English + Entrepreneurial Mindset + Real Networking in one place.',
+          midCta: 'I want to join the Brotherhood',
+          mentorBadge: 'Your Mentor',
+          mentorP1: 'Greek-born naturalized American, <b>65 years old</b>, lived in <b>4 countries</b>, with decades of experience as a senior English teacher, merchant, and investor.',
+          mentorP2: 'His purpose with <b>Clube Prometheus</b> is simple: gather dedicated people who want to master practical English and receive direct business and life mentorship to build their independence.',
+          formBadge: 'Selection Process', formTitle: 'Apply for the first cohort',
+          formSub: 'Since spots are limited, answer the questions below to schedule your evaluation trial class.',
+          fNameLabel: 'Full name *', fNamePh: 'Ex: John Smith',
+          fLevelLabel: 'What is your current English level? *',
+          opt0: 'Select...', opt1: 'Near-intermediate (understand & speak a little)',
+          opt2: 'Intermediate (can hold a chat, want fluency)',
+          opt3: 'Advanced (practice & business focus)', opt4: 'Basic / Beginner',
+          fGoalLabel: 'What is your main goal in joining the Club? *',
+          fGoalPh: 'Ex: Speak fluently, work abroad, start a business, or grow my career...',
+          fCityLabel: 'City / Neighborhood *', fCityPh: 'Ex: São Paulo / Brazil',
+          fSubmit: '📲 Send application via WhatsApp',
+          fNote: 'Estimated tuition for the initial cohort: ~R$ 325/month (conversation + Brotherhood mentorship).',
+          fRights: 'All rights reserved.', fTech: 'Powered by',
+          legalTerms: 'Terms of Use', legalPrivacy: 'Privacy', legalCookies: 'Cookies', btnClose: 'Close'
+        },
+        es: {
+          headerSub: 'Inglés Práctico • Negocios • Hermandad',
+          navHow: 'Cómo Funciona', navMentor: 'Tu Mentor', navApply: 'Postularse',
+          heroBadge: 'Grupo Cerrado • Cupos Limitados',
+          heroTitle: 'Mucho más que una clase de inglés: <span class="text-amber-400">el fuego del conocimiento</span> para crecer en los negocios y la vida.',
+          heroSub: 'Un club exclusivo de conversación práctica para quienes tienen nivel <b>casi intermedio</b> y desean destrabar el inglés real — compartiendo experiencias sobre ventas, emprendimiento y visión internacional.',
+          heroCta1: '🔥 Quiero postularme a un cupo', heroCta2: 'Conocer el Club',
+          pilarsBadge: 'Metodología Exclusiva',
+          pilarsTitle: '¿Por qué <span class="text-amber-400">Prometheus</span> es diferente?',
+          pilarsSub: 'Inspirado en el mito de Prometeo — quien trajo el fuego del conocimiento a la humanidad.',
+          p1Title: '1. Inglés Real & Conversación',
+          p1Desc: 'Sin perder tiempo con frases de libro. Enfoque en conversación real, pronunciación, expresiones cotidianas y seguimiento de redacciones para ver tu progreso semanal.',
+          p2Title: '2. La Hermandad (Business Lab)',
+          p2Desc: 'El inglés es la puerta de entrada. Como bono para los miembros, intercambiamos ideas prácticas sobre ventas, gestión, franquicias, pequeños negocios y liderazgo.',
+          p3Title: '3. Visión Internacional',
+          p3Desc: 'Orientación para quienes quieren prepararse para el mundo: oportunidades en el exterior, multinacionales, intercambios, pasantías y networking.',
+          midQuote: '“Las oportunidades no se esperan: <span class="text-amber-400">se crean</span> con conocimiento, ventas y las personas correctas a tu lado.”',
+          midSub: 'Inglés + Mentalidad Emprendedora + Networking real en un solo lugar.',
+          midCta: 'Quiero ser parte de la Hermandad',
+          mentorBadge: 'Tu Mentor',
+          mentorP1: 'Griego naturalizado estadounidense, <b>65 años</b>, vivió en <b>4 países</b> y cuenta con décadas de experiencia como profesor sénior de inglés, comerciante e inversor.',
+          mentorP2: 'Su propósito con el <b>Clube Prometheus</b> es simple: reunir personas dedicadas que quieran dominar el inglés práctico y recibir mentoría directa de negocios y vida.',
+          formBadge: 'Proceso de Selección', formTitle: 'Postúlate al primer grupo',
+          formSub: 'Como los cupos son reducidos, responde las preguntas para agendar tu clase experimental de evaluación.',
+          fNameLabel: 'Nombre completo *', fNamePh: 'Ej: Juan Pérez',
+          fLevelLabel: '¿Cuál es tu nivel de inglés hoy? *',
+          opt0: 'Selecciona...', opt1: 'Casi intermedio (entiendo y hablo un poco)',
+          opt2: 'Intermedio (puedo conversar, quiero fluidez)',
+          opt3: 'Avanzado (practicar y enfoque en negocios)', opt4: 'Básico / Principiante',
+          fGoalLabel: '¿Cuál es tu objetivo principal al unirte al Club? *',
+          fGoalPh: 'Ej: Hablar con fluidez, trabajar en el exterior, emprender o crecer...',
+          fCityLabel: 'Ciudad / Barrio *', fCityPh: 'Ej: São Paulo / Brasil',
+          fSubmit: '📲 Enviar postulación por WhatsApp',
+          fNote: 'Inversión prevista para el grupo inicial: ~R$ 325/mes (conversación + mentoría).',
+          fRights: 'Todos los derechos reservados.', fTech: 'Tecnología por',
+          legalTerms: 'Términos de Uso', legalPrivacy: 'Privacidad', legalCookies: 'Cookies', btnClose: 'Cerrar'
+        }
+      };
+
+      const textosLegais = {
+        pt: {
+          lgpd: { t: 'LGPD — Lei Geral de Proteção de Dados', b: '<p>Em conformidade com a Lei nº 13.709/2018 (LGPD), o <b>Clube Prometheus</b> não armazena dados pessoais em servidores próprios nesta página.</p><p>As informações preenchidas são usadas apenas para montar a mensagem enviada voluntariamente via WhatsApp.</p>' },
+          termos: { t: 'Termos de Uso', b: '<p>O conteúdo desta página tem caráter informativo e de apresentação do programa de conversação e mentoria do <b>Clube Prometheus</b>.</p><p>A participação está sujeita à disponibilidade de vagas e avaliação do mentor.</p>' },
+          privacidade: { t: 'Política de Privacidade', b: '<p>Não vendemos ou compartilhamos dados de contato com terceiros. O contato ocorre diretamente entre o interessado e o mentor via WhatsApp.</p>' },
+          cookies: { t: 'Política de Cookies', b: '<p>Esta página não utiliza cookies de rastreamento publicitário de terceiros.</p>' }
+        },
+        en: {
+          lgpd: { t: 'Data Protection (LGPD)', b: '<p>In compliance with Brazilian Law No. 13.709/2018 (LGPD), <b>Clube Prometheus</b> does not store personal data on its own servers on this page.</p><p>The information entered is used solely to compose the message you voluntarily send via WhatsApp.</p>' },
+          termos: { t: 'Terms of Use', b: '<p>The content on this page is for informational purposes presenting the <b>Clube Prometheus</b> program.</p><p>Enrollment is subject to spot availability and mentor evaluation.</p>' },
+          privacidade: { t: 'Privacy Policy', b: '<p>We do not sell or share contact information with third parties. Communication occurs directly via WhatsApp.</p>' },
+          cookies: { t: 'Cookies Policy', b: '<p>This page does not use third-party advertising tracking cookies.</p>' }
+        },
+        es: {
+          lgpd: { t: 'Protección de Datos (LGPD)', b: '<p>De acuerdo con la Ley nº 13.709/2018 (LGPD), <b>Clube Prometheus</b> no almacena datos personales en servidores propios en esta página.</p><p>La información ingresada solo se usa para redactar el mensaje enviado voluntariamente por WhatsApp.</p>' },
+          termos: { t: 'Términos de Uso', b: '<p>El contenido de esta página tiene carácter informativo presentando el programa <b>Clube Prometheus</b>.</p><p>La participación está sujeta a disponibilidad de cupos y evaluación del mentor.</p>' },
+          privacidade: { t: 'Política de Privacidad', b: '<p>No vendemos ni compartimos datos de contacto con terceros. El contacto es directo por WhatsApp.</p>' },
+          cookies: { t: 'Política de Cookies', b: '<p>Esta página no utiliza cookies de rastreo publicitario de terceros.</p>' }
+        }
+      };
+
+      window.setLang = function (l) {
+        langAtual = l;
+        document.documentElement.lang = l === 'pt' ? 'pt-BR' : l;
+        ['pt', 'en', 'es'].forEach(code => {
+          const btn = document.getElementById(`flag-${code}`);
+          if (btn) btn.classList.toggle('active', code === l);
+        });
+        const dict = i18n[l];
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key]) el.innerHTML = dict[key];
+        });
+        document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+          const key = el.getAttribute('data-i18n-ph');
+          if (dict[key]) el.setAttribute('placeholder', dict[key]);
+        });
+      };
+
+      window.abrirLegal = function (tipo) {
+        const doc = textosLegais[langAtual]?.[tipo];
+        if (!doc) return;
+        document.getElementById('legalTitle').innerText = doc.t;
+        document.getElementById('legalBody').innerHTML = doc.b;
+        document.getElementById('modalLegal').classList.remove('hidden');
+      };
+
+      window.fecharLegal = function () {
+        document.getElementById('modalLegal').classList.add('hidden');
+      };
+
+      window.enviarWhatsApp = function (e) {
+        e.preventDefault();
+        const nome = document.getElementById('nome').value.trim();
+        const nivel = document.getElementById('nivel').value;
+        const objetivo = document.getElementById('objetivo').value.trim();
+        const cidade = document.getElementById('cidade').value.trim();
+
+        const templates = {
+          pt: `🔥 *CANDIDATURA — CLUBE PROMETHEUS*\n\n*Nome:* ${nome}\n*Nível de inglês:* ${nivel}\n*Cidade/Bairro:* ${cidade}\n*Objetivo:* ${objetivo}\n\nGostaria de saber mais sobre a turma e a aula experimental!`,
+          en: `🔥 *APPLICATION — CLUBE PROMETHEUS*\n\n*Name:* ${nome}\n*English level:* ${nivel}\n*City/Neighborhood:* ${cidade}\n*Goal:* ${objetivo}\n\nI would like to know more about the cohort and the trial class!`,
+          es: `🔥 *POSTULACIÓN — CLUBE PROMETHEUS*\n\n*Nombre:* ${nome}\n*Nivel de inglés:* ${nivel}\n*Ciudad/Barrio:* ${cidade}\n*Objetivo:* ${objetivo}\n\n¡Me gustaría saber más sobre el grupo y la clase experimental!`
+        };
+
+        window.open(`https://wa.me/5511979790011?text=${encodeURIComponent(templates[langAtual])}`, '_blank');
+      };
+
+      ['pt', 'en', 'es'].forEach(code => {
+        const btn = document.getElementById(`flag-${code}`);
+        if (btn) btn.addEventListener('click', () => window.setLang(code));
+      });
+
+      document.addEventListener('contextmenu', e => e.preventDefault());
+      document.addEventListener('keydown', e => {
+        if (
+          e.key === 'F12' ||
+          (e.ctrlKey && ['u', 's', 'U', 'S'].includes(e.key)) ||
+          (e.ctrlKey && e.shiftKey && ['i', 'j', 'c', 'I', 'J', 'C'].includes(e.key))
+        ) {
+          e.preventDefault();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
