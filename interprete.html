@@ -42,6 +42,7 @@
       <button type="button" id="flag-pt" class="flag-btn active" title="Português">🇧🇷</button>
       <button type="button" id="flag-en" class="flag-btn" title="English">🇺🇸</button>
       <button type="button" id="flag-es" class="flag-btn" title="Español">🇪🇸</button>
+      <button type="button" id="flag-el" class="flag-btn" title="Ελληνικά">🇬🇷</button>
     </div>
   </div>
 
@@ -131,12 +132,24 @@
         qrText: 'Apunta la cámara para guardar o compartir',
         devBy: 'Desarrollado por',
         waMsg: '¡Hola Ian! Vine desde tu Tarjeta de Intérprete y me gustaría consultar disponibilidad para una feria / evento.'
+      },
+      el: {
+        badge: 'Εμπορικές Εκθέσεις • B2B',
+        subtitle: 'Διερμηνέας Επιχειρήσεων & Διεθνές Εμπόριο',
+        langs: 'Ελληνικά • Πορτογαλικά • Αγγλικά',
+        bio: 'Κάτοχος Μεταπτυχιακού στο Διεθνές Εμπόριο, με επισκέψεις σε 69 χώρες και δεκαετίες εμπορικής εμπειρίας. Υποστήριξη σε εκθέσεις, περίπτερα και επιχειρηματικές συναντήσεις.',
+        btnWa: 'Έλεγχος Διαθεσιμότητας',
+        btnSave: 'Αποθήκευση Επαφής',
+        btnClub: 'Γνωρίστε το Clube Prometheus',
+        qrText: 'Σαρώστε με την κάμερα για αποθήκευση ή κοινοποίηση',
+        devBy: 'Ανάπτυξη από',
+        waMsg: 'Γεια σας Ian! Είδα την κάρτα σας ως Διερμηνέας Επιχειρήσεων και θα ήθελα να ελέγξω τη διαθεσιμότητά σας για έκθεση / εκδήλωση.'
       }
     };
 
     function setLang(l) {
       document.documentElement.lang = l === 'pt' ? 'pt-BR' : l;
-      ['pt', 'en', 'es'].forEach(code => {
+      ['pt', 'en', 'es', 'el'].forEach(code => {
         const btn = document.getElementById(`flag-${code}`);
         if (btn) btn.classList.toggle('active', code === l);
       });
@@ -148,7 +161,7 @@
       document.getElementById('wa-link').href = `https://wa.me/5511979790011?text=${encodeURIComponent(dict.waMsg)}`;
     }
 
-    ['pt', 'en', 'es'].forEach(code => {
+    ['pt', 'en', 'es', 'el'].forEach(code => {
       document.getElementById(`flag-${code}`).addEventListener('click', () => setLang(code));
     });
 
